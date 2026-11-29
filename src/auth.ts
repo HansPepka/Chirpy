@@ -43,7 +43,7 @@ export function validateJWT(tokenString: string, secret: string):string{
         if (!decoded || typeof decoded.sub !== "string") {
             throw new Error("Token payload missing valid subject (sub)");
         }
-        return decoded.sub; 
+        return decoded.sub;
     } catch (error){
         // Throw a suitable error if validation fails
         throw new Error(`Invalid or expired token: ${(error as Error).message}`);
@@ -102,4 +102,3 @@ export function getAPIKey(req: Request):string{
 
     return parts[1];
 }
-

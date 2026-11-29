@@ -4,7 +4,7 @@ import {config}  from "./config.js";
 import { createUser, deleteAllUsers, deleteChirpById, getChirp, getRefreshToken, getUserByEmail, revokeRefreshToken, saveRefreshToken, updatedCred, upgradeChirpyRed } from "./db/queries/users.js";
 import { createChirp, retrieveChirps, retrieveOneChirp, retrieveChirpsWithAuthor, sortAscending, sortDescending } from "./db/queries/chirps.js";
 import { hashPassword, checkPasswordHash, makeJWT, validateJWT, getBearerToken, makeRefreshToken, getAPIKey } from "./auth.js";
-import { timestamp } from "drizzle-orm/gel-core";
+//import { timestamp } from "drizzle-orm/gel-core";
 
 const app = express();
 const PORT = 8080;
@@ -66,7 +66,7 @@ export const errorHandler = (err: Error, req: Request, res: Response, next: Next
 
 async function userCreateHandler (req: Request, res:Response) {
   const {email, password} = req.body;
-  
+
   if(!email){
     res.status(400).json({error: "Email is required"});
     return;
@@ -78,7 +78,7 @@ async function userCreateHandler (req: Request, res:Response) {
 
   const hashedPassword = await hashPassword(password);
   const user = await createUser({email, hashedPassword})
- 
+
   res.status(201).json({
     id: user.id,
     email: user.email,
@@ -269,7 +269,7 @@ async function updateCredentials(req: Request, res: Response){
   if (!email || !password){
     throw new BadRequestError("Missing email or password")
   }
-  
+
 
   let hashedPassword = await hashPassword(password);
 
@@ -419,7 +419,7 @@ function middlewareMetricsInc(req: Request, res: Response, next: NextFunction){
 export class NotFoundError extends Error {
   constructor(message: string) {
     super(message);
-  }    
+  }
 }
 
 export class BadRequestError extends Error{
@@ -439,4 +439,3 @@ export class ForbiddenError extends Error{
     super(message);
   }
 }
-
