@@ -1,7 +1,12 @@
-FROM ubuntu:latest
+FROM node:24-slim
 
-COPY src/ app/
-COPY node_modules/ app/
-COPY dist/ app/
+WORKDIR /app
 
-RUN sudo apt update && npm install && npm run dev
+COPY package.json package-lock.json ./
+RUN npm ci
+
+COPY . .
+RUN npx tsc
+
+EXPOSE 8080
+CMD ["node", "dist/index.js"]
