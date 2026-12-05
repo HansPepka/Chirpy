@@ -1,5 +1,9 @@
 import type { MigrationConfig } from "drizzle-orm/migrator";
-process.loadEnvFile("./.env");
+import { existsSync } from "fs";
+
+if (existsSync("./.env")) {
+  process.loadEnvFile("./.env");
+}
 
 function envOrThrow(key: string): string {
   const value = process.env[key];

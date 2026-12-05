@@ -27,3 +27,8 @@ jobs:
 
       - name: Run tests
         run: npm test
+        env:
+          PORT: 8080
+          PLATFORM: test
+          DB_URL: postgres://test:test@localhost:5432/test
+          JWT_SECRET: fake-secret-for-tests-only
