@@ -1,10 +1,17 @@
 import express, { NextFunction } from "express";
 import {Request, Response} from "express";
-import {config}  from "./config.js";
+import {config, migrationConfig}  from "./config.js";
 import { createUser, deleteAllUsers, deleteChirpById, getChirp, getRefreshToken, getUserByEmail, revokeRefreshToken, saveRefreshToken, updatedCred, upgradeChirpyRed } from "./db/queries/users.js";
 import { createChirp, retrieveChirps, retrieveOneChirp, retrieveChirpsWithAuthor, sortAscending, sortDescending } from "./db/queries/chirps.js";
 import { hashPassword, checkPasswordHash, makeJWT, validateJWT, getBearerToken, makeRefreshToken, getAPIKey } from "./auth.js";
+import { drizzle } from "drizzle-orm/postgres-js";
+import postgres from "postgres";
+import { migrate } from "drizzle-orm/postgres-js/migrator";
 //import { timestamp } from "drizzle-orm/gel-core";
+
+const migrationClient = postgres(config.db.dbURL, {max:1});
+await migrate(drizzle(migrationClient), migrationConfig);
+migrationClient.end();
 
 const app = express();
 const PORT = 8080;
