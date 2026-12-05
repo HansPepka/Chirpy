@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeAll } from "vitest";
 import { makeJWT, validateJWT, extractBearerToken } from "./auth.js";
-import { BadRequestError } from "./index.js";
+import { BadRequestError } from "./errors.js";
 
 describe("JWT authentication", () => {
   const secret = "correctSecret1234";
@@ -10,7 +10,7 @@ describe("JWT authentication", () => {
   it("should successfully create a valid JWT and extract the user ID", () => {
     // 1. Create a token that lasts for 60 seconds
     const token = makeJWT(userID, 60, secret);
-    
+
     // Ensure it actually returned a string token
     expect(typeof token).toBe("string");
     expect(token.length).toBeGreaterThan(0);
