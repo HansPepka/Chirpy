@@ -32,3 +32,4 @@ jobs:
           PLATFORM: test
           DB_URL: postgres://test:test@localhost:5432/test
           JWT_SECRET: fake-secret-for-tests-only
+          POLKA_KEY: fake-secret-for-tests-only-also
