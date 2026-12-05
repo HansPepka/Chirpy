@@ -1,7 +1,7 @@
 import * as argon2 from "argon2";
 import jwt from "jsonwebtoken";
 import type {JwtPayload} from "jsonwebtoken";
-import { BadRequestError, NotFoundError, UnauthorizedError, ForbiddenError } from "./index.js";
+import { BadRequestError, NotFoundError, UnauthorizedError, ForbiddenError } from "./errors.js";
 import type {Request} from "express"
 import crypto from "crypto";
 

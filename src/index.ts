@@ -7,11 +7,12 @@ import { hashPassword, checkPasswordHash, makeJWT, validateJWT, getBearerToken, 
 import { drizzle } from "drizzle-orm/postgres-js";
 import postgres from "postgres";
 import { migrate } from "drizzle-orm/postgres-js/migrator";
+import { BadRequestError, NotFoundError, UnauthorizedError, ForbiddenError } from "./errors.js";
 //import { timestamp } from "drizzle-orm/gel-core";
 
 const migrationClient = postgres(config.db.dbURL, {max:1});
 await migrate(drizzle(migrationClient), migrationConfig);
-migrationClient.end();
+await migrationClient.end();
 
 const app = express();
 const PORT = 8080;
@@ -419,30 +420,4 @@ function middlewareLogResponses(req: Request, res: Response, next: () => void) {
 function middlewareMetricsInc(req: Request, res: Response, next: NextFunction){
   config.api.fileserverHits++;
   next();
-}
-
-// # Creating errors classes
-
-export class NotFoundError extends Error {
-  constructor(message: string) {
-    super(message);
-  }
-}
-
-export class BadRequestError extends Error{
-  constructor(message: string){
-    super(message);
-  }
-}
-
-export class UnauthorizedError extends Error{
-  constructor(message: string){
-    super(message);
-  }
-}
-
-export class ForbiddenError extends Error{
-  constructor(message: string){
-    super(message);
-  }
 }
