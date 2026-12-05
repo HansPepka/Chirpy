@@ -12,7 +12,7 @@ HTTP_servers.md
 *.log
 
 # Package
-package.json
+#package.json
 #package-lock.json
 
 # Images
