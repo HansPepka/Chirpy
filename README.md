@@ -1,6 +1,6 @@
 # Chirpy
 
-Chirpy is a small social-network API, a bit like a minimal Twitter, built with **TypeScript**, **Express** and **PostgreSQL**. Users create an account, log in, and post short messages called **chirps** (140 characters maximum).
+Chirpy is a small social-network API, a bit like a minimal X (ex Twitter), built with **TypeScript**, **Express** and **PostgreSQL**. Users create an account, log in, and post short messages called **chirps** (140 characters maximum).
 
 This project was built while following Boot.dev's course on HTTP servers in TypeScript.
 
