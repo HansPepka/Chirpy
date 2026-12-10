@@ -1,0 +1,34 @@
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: chirpy
+      POSTGRES_PASSWORD: chirpy
+      POSTGRES_DB: chirpy
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U chirpy -d chirpy"]
+      interval: 5s
+      retries: 5
+  backend:
+    build: .
+    environment:
+      PORT: 8080
+      PLATFORM: dev
+      DB_URL: postgres://chirpy:chirpy@db:5432/chirpy?sslmode=disable
+      JWT_SECRET: ${JWT_SECRET}
+    depends_on:
+            db:
+              condition: service_healthy
+  load-balancer:
+    image: caddy
+    ports:
+      - "8880:80"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile
+    depends_on:
+      - backend
+
+volumes:
+  pgdata:
