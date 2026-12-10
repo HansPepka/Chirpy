@@ -33,3 +33,13 @@ jobs:
           DB_URL: postgres://test:test@localhost:5432/test
           JWT_SECRET: fake-secret-for-tests-only
           POLKA_KEY: fake-secret-for-tests-only-also
+  docker:
+    name: Docker build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v6
+
+      - name: Build image
+        uses: docker build -t chirpy .
